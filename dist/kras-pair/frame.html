@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KRAS contact frame · Chaperone Flow</title><style>
+body{margin:0 auto;max-width:960px;padding:20px;color:#192845;background:#f6f3e9;font:16px/1.5 system-ui}h1{font:italic 2.3rem Georgia;margin:15px 0}a{color:#253f96}#scene{height:60vh;min-height:280px;background:white;position:relative}.key{font-weight:bold}.lig{color:#a23d12}.res{color:#04746c}
+</style></head><body><a href="../kras-contact-report.html">← Contact report</a><h1 id="title">KRAS pocket frame</h1><p id="info" role="status">Loading saved coordinates…</p><div id="scene"></div><p class="key"><span class="lig">Orange · inhibitor</span> &nbsp; <span class="res">Teal · selected residue</span></p><p>Drag to rotate. Scroll to zoom. <a id="pdb" download>Download frame PDB</a></p><script src="../vendor/3Dmol-min.js"></script><script>
+(async()=>{
+const q=new URLSearchParams(location.search),key=q.get('frame'),res=q.get('res');
+if(!/^(Adagrasib|Sotorasib)-[1-5]-\d+$/.test(key)||!/^\w{3}\d+$/.test(res))throw Error('Invalid frame link');
+const dense=q.get('sample')==='dense';
+const response=await fetch(dense?'dense/frames.csv':'measurements.csv');if(!response.ok)throw Error('Measurements unavailable');
+const rows=(await response.text()).trim().split(/\r?\n/).slice(1).map(r=>r.split(','));
+const row=rows.find(r=>r[8]===key&&r[4]===res);if(!row)throw Error('Frame unavailable');
+const [drug,rep,fid,ns,,distance,pa,la]=row;
+document.getElementById('title').textContent=drug+' · '+res;
+document.getElementById('info').textContent='Replica '+rep+' · source frame '+fid+' · '+Number(ns).toFixed(2)+' ns · closest heavy atoms '+pa+' / '+la+' · '+Number(distance).toFixed(2)+' Å';
+const threshold=Number(q.get('cut')||4);
+if(dense && Number.isFinite(threshold))document.getElementById('info').textContent+=' · '+(Number(distance)<=threshold?'contact':'outside cutoff')+' at '+threshold.toFixed(1)+' Å';
+const url=(dense?'dense/':'')+key+'.pdb';document.getElementById('pdb').href=url;
+const pdb=await fetch(url);if(!pdb.ok)throw Error('Coordinates unavailable');
+const v=(window.$3Dmol||window['3Dmol']).createViewer('scene',{backgroundColor:'white'});v.addModel(await pdb.text(),'pdb');
+const focus={chain:'A',resi:Number(res.slice(3))};
+v.setStyle({chain:'A'},{cartoon:{color:'#a2bbcb'}});v.setStyle({chain:'L'},{stick:{color:'#d15d28',radius:.21}});v.addStyle(focus,{stick:{color:'#128678',radius:.22}});
+if(dense){
+  let best=Infinity,pair;
+  const ligand=v.selectedAtoms({chain:'L'});
+  for(const a of v.selectedAtoms(focus))for(const b of ligand){
+    const d=Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
+    if(d<best){best=d;pair=[a,b];}
+  }
+  if(!pair||Math.abs(best-Number(distance))>.003)throw Error('Coordinate and distance mismatch');
+  v.addLine({start:pair[0],end:pair[1],color:'#30244a',dashed:true,dashLength:.18,gapLength:.1,linewidth:2});
+}
+v.zoomTo({or:[focus,{chain:'L'}]});v.zoom(.8);v.render();document.body.dataset.ready='true';
+})().catch(e=>{document.getElementById('info').textContent+=' · '+e.message;});
+</script></body></html>

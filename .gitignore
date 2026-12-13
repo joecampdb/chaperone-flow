@@ -1,0 +1,9 @@
+.venv/
+.bootstrap/
+upstream/
+raw/
+__pycache__/
+
+native-*/
+*.log
+*.parquet

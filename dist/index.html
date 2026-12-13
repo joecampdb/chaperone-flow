@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trajectory atlas · Chaperone Flow</title><link rel="stylesheet" href="flow.css?v=pymol-ray-6">
+<link rel="stylesheet" href="cartoon.css?v=pymol-ray-6"><link rel="stylesheet" href="fieldbook.css?v=1"></head>
+<body>
+<a class="skip" href="#workbench">Skip to frames</a>
+<header class="masthead"><a class="wordmark" href="forecast.html">Chaperone <em>Flow</em></a>
+<nav aria-label="Primary"><a href="forecast.html">Forecasts</a><a href="index.html" aria-current="page">Trajectories</a><a href="systems.html">Structures</a></nav></header>
+<main id="workbench">
+<div class="spread"><div><h1>Trajectory atlas</h1><p class="intro">Pick an MD frame. For Aurora A and KRAS, rotate the observed structure and its forecast together.</p></div>
+<div class="chooser"><label for="system">Trajectory</label><select id="system"></select></div></div>
+<section class="pair" aria-label="Frame inspection">
+<article class="chart-panel"><h2>Conformation map</h2><svg id="plot" viewBox="0 0 540 380" role="group" aria-label="Sampled MD frames plotted by two structural measurements"></svg>
+<section class="controls" aria-label="Frame playback"><button id="play">Play</button><button id="previous" aria-label="Previous displayed frame">Previous</button><input id="slider" aria-label="Displayed frame" type="range" min="0" value="0"><button id="next">Next</button></section>
+<p id="readout" role="status"></p></article>
+<article class="stage"><div class="stage-head"><h2 id="frameTitle">Frame</h2><span>Drag to rotate</span></div>
+<div id="representation-control" hidden><label for="representation">Representation</label><select id="representation"><option value="cartoon">PyMOL cartoon</option><option value="trace">Cα trace</option></select></div>
+<div id="observed-stage" hidden><p id="pair-timing" class="pair-timing"></p><button type="button" id="source-toggle" hidden></button><div class="model-key" aria-label="Visible structures"><b id="target-region"></b><span class="scaffold-key" id="scaffold-key">Protein</span><span class="partner-key" id="partner-key" hidden></span></div>
+        <div class="molecular-stage" id="molecular-stage" data-mode="overlay">
+          <canvas id="observed-cartoon" class="model-interactive" width="800" height="460" tabindex="0" aria-label="Molecular cartoon showing the observed and forecast coordinates. Drag or use arrow keys to rotate. Home resets the camera."></canvas>
+          <canvas id="ray-image" width="1" height="1" aria-hidden="true" hidden></canvas>
+          <div class="pose-labels"><span class="observed-label">Observed MD</span><span class="forecast-label" id="pose-label">Forecast mean</span></div>
+          <span class="atom-marker actual-marker" id="actual-marker" hidden></span><span class="atom-marker mean-marker" id="mean-marker" hidden></span>
+          <span class="mol-status" id="mol-status" role="status">Loading PyMOL geometry…</span>
+        </div>
+        <div class="model-controls">
+          <label>View <select id="view-mode"><option value="overlay" selected>Overlay</option><option value="split">Side by side</option><option value="observed">Observed only</option><option value="forecast">Forecast only</option></select></label>
+          <label>Compare with <select id="pose-choice"><option value="predicted">Forecast mean</option></select></label>
+          <button type="button" id="zoom-region" aria-pressed="false">Close-up</button><button type="button" id="reset-camera">Reset view</button>
+        </div>
+        <div class="ray-tools"><span id="ray-status" role="status"></span><label><span class="model-sr">PNG resolution</span><select id="ray-size" aria-label="PNG resolution"><option value="2048">2K · 2048 px</option><option value="3840" selected>4K · 3840 px</option></select></label><button type="button" id="ray-save" disabled>Save ray-traced PNG</button></div></div>
+<canvas id="molecule" width="650" height="440" tabindex="0" aria-label="Three-dimensional Cα trace. Drag or use arrow keys to rotate."></canvas>
+<div class="legend"><span>N-terminus</span><i></i><span>C-terminus</span><span id="overlay"></span></div>
+<div id="auroraLegend" class="pocket-key" hidden><span>Activation loop</span><span id="tpx2Key">TPX2</span></div>
+<div id="krasLegend" class="pocket-key" hidden><span>Loop 60–66</span><span>α2 region 67–76</span><span>α3 wall 92–105</span><span>Inhibitor</span></div>
+<label id="referenceControl" hidden><input id="showReferenceLoop" type="checkbox"><span id="referenceText"> Overlay frame 0 loop (white dashes)</span></label>
+<div class="stage-actions"><button id="focus" hidden>Focus ligand</button><button id="reset">Reset view</button><a id="compare-forecast" hidden>Compare forecast</a><a id="snapshot" download>Selected frame PDB</a><a id="endpoint-pdb" download hidden></a><a id="permalink">Frame link</a></div>
+</article></section>
+<details class="methods"><summary>Data and measurements</summary><p id="method"></p><a id="source" target="_blank" rel="noreferrer">Original dataset</a></details>
+<nav class="report-links" aria-label="Reports"><h2>From the atlas</h2><a href="kras-contact-report.html">KRAS WT: two inhibitors, ten replicas</a><a href="aurora-report.html">Aurora A ± TPX2</a><a href="kras-report.html">KRAS G12C pocket</a><a href="ergotamine-report.html">Ergotamine pose</a></nav>
+</main>
+<script>window.FLOW={}</script><script src="adk.js"></script><script src="serotonin.js"></script><script src="aromatase.js"></script><script src="ergotamine-native.js"></script><script src="kras.js"></script><script src="kras-native.js"></script><script src="aurora.js"></script><script src="aurora-native.js"></script><script src="atlas-forecast-map.js?v=pymol-ray-6"></script><script src="pymol-ray.js?v=pymol-ray-6"></script><script src="cartoon-view.js?v=pymol-ray-6"></script><script src="flow.js?v=pymol-ray-6"></script></body></html>

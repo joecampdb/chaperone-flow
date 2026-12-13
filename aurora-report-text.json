@@ -1,0 +1,5 @@
+{
+  "FINDING": "With TPX2, the middle of the activation loop lay closer to its position in the crystal in this six-trajectory sample.",
+  "SEGMENTS": "The largest difference was in residues <b>282–290, including Thr288</b>. Their median displacement from the crystal was <b>2.16 Å with TPX2 and 7.98 Å without</b>. The flanks differed less (274–281, 2.14 vs 3.52 Å; 291–299, 2.73 vs 3.42 Å). The Asp274–Thr288 separation was similar (19.18 vs 19.58 Å), so that distance alone misses the change in loop position.",
+  "SCOPE": "Cyphers and colleagues’ unphosphorylated Aurora A simulations, with ADP in both conditions. The sample covers 32 snapshots per clone, 100.26–487.76 ns at 12.5 ns intervals. Clone numbers identify independent runs within each condition."
+}
