@@ -1,0 +1,38 @@
+/* The native PyMOL material colors are shared by the interaction and ray render. */
+.model-key,.model-controls,.ray-tools,.pose-labels{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem .85rem}
+.model-key{margin:.4rem 0 .3rem;color:#e6eee9;font:500 .85rem/1.4 var(--sans)}
+.model-key span,.pose-labels span{display:inline-flex;align-items:center;gap:.38rem}
+.model-key span:before,.pose-labels span:before{content:"";display:block;width:.58rem;height:.58rem;border-radius:50%;background:#84b8d9}
+.model-key .partner-key:before{background:#9975cc}
+#molecular-stage{position:relative;isolation:isolate;margin:.4rem 0 .65rem;overflow:hidden;border:1px solid #bbccc6;border-radius:4px;background:#fff}
+#molecular-stage:before{display:none}
+#molecular-stage[data-mode=split]:after{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px solid #dce5e0;pointer-events:none}
+#molecular-stage .model-interactive{display:block;width:100%;height:clamp(300px,29vw,445px);min-height:0;margin:0;cursor:grab;touch-action:none}
+#molecular-stage .model-interactive:active{cursor:grabbing}
+#molecular-stage #ray-image{position:absolute;inset:0;display:block;width:100%;height:100%;min-height:0;margin:0;pointer-events:none}
+#molecular-stage [hidden]{display:none!important}
+#molecular-stage .pose-labels{position:absolute;inset:.55rem .65rem auto;z-index:1;display:flex;justify-content:flex-start;pointer-events:none;color:#1d3937;font:600 .8rem/1.25 var(--sans);gap:.3rem .55rem}
+#molecular-stage .pose-labels span{justify-self:start;padding:.15rem .3rem;border-radius:2px;background:#ffffffeb;color:inherit}
+#molecular-stage[data-mode=split] .pose-labels{display:grid;grid-template-columns:1fr 1fr}
+#molecular-stage .observed-label:before{background:#00997a}
+#molecular-stage .forecast-label:before{background:#fc5717}
+#molecular-stage[data-mode=observed] .forecast-label,#molecular-stage[data-mode=forecast] .observed-label{display:none}
+#molecular-stage .mol-status{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:max-content;max-width:90%;border-radius:3px;padding:.35rem .65rem;background:#f1f6f3ee;color:#294640;font:.88rem/1.4 var(--sans)}
+.atom-marker{z-index:2}
+.model-controls,.ray-tools{font:500 .855rem/1.4 var(--sans);color:#e2ebe6;gap:.42rem .52rem}
+.model-controls label,.ray-tools label{display:inline-flex;align-items:center;gap:.35rem}
+.model-controls select,.ray-tools select,.model-controls button,.ray-tools button{font:600 .855rem/1.25 var(--sans);min-height:2rem;border-radius:3px;border:1px solid #8ca39b}
+.model-controls select,.ray-tools select{width:auto;color:#15352c;background-color:#f0f6f2;padding:.3rem 1.7rem .3rem .55rem}
+.model-controls button,.ray-tools button{color:#e8f3ef;background:transparent;padding:.35rem .6rem;cursor:pointer}
+.model-controls button:hover:enabled,.ray-tools button:hover:enabled,.model-controls button[aria-pressed=true]{background:#d5e7da;color:#17342d}
+.ray-tools{border-top:1px solid #4c645c;padding-top:.55rem;margin-top:.55rem;min-height:2.5rem}
+.ray-tools #ray-status{color:#c9dad1;font-size:.81rem;margin-right:auto}
+.ray-tools button:disabled{opacity:.62;cursor:default}
+.pair-timing{font:.9rem/1.45 var(--sans);color:#e0ede7;margin:.55rem 0 .15rem}
+.model-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(min-width:781px){.pair:has(.native-cartoon){grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr)}}
+@media(max-width:800px){#molecular-stage .model-interactive{height:clamp(235px,57vw,385px)}.model-controls select,.ray-tools select,.model-controls button,.ray-tools button{min-height:2.3rem}}
+@media(max-width:450px){.model-controls,.ray-tools{gap:.4rem}.ray-tools #ray-status{flex-basis:100%}}
+#molecular-stage[data-mode=source] .forecast-label{display:none}
+#source-toggle{border:0;background:transparent;padding:0;min-height:1.8rem;font:600 .85rem var(--sans);color:#d9efea;text-decoration:underline;text-underline-offset:.18em}
+#source-toggle:hover{color:#fff}

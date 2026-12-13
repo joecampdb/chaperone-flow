@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conformation forecast · Chaperone Flow</title>
+  <link rel="stylesheet" href="forecast.css?v=pymol-ray-6">
+<link rel="stylesheet" href="cartoon.css?v=pymol-ray-6"><link rel="stylesheet" href="fieldbook.css?v=1"></head>
+<body>
+<header class="mast"><div class="wrap mast-inner">
+  <a class="brand" href="forecast.html" aria-label="Chaperone Flow home">Chaperone <i>Flow</i></a>
+  <nav aria-label="Workspace"><a href="forecast.html" aria-current="page">Forecasts</a><a href="index.html">Trajectories</a><a href="systems.html">Structures</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="system-nav" aria-label="Systems"><a id="nav-aurora" href="#system=aurora">Aurora A</a><a id="nav-kras" href="#system=kras">KRAS G12C</a><a href="systems.html#ube2c">UBE2C · RNF214</a></div>
+  <div class="headline"><h1 id="name">Aurora A</h1><p id="subtitle">Activation-loop forecast</p></div>
+  <p class="instruction" id="instruction">Pick a forecast point. Drag the overlay to compare the predicted region with the observed MD frame.</p>
+  <div id="load-error" hidden role="alert"></div>
+  <div id="workspace" hidden>
+    <div class="filters"><label id="region-control" hidden>Region <select id="region-choice"></select></label><label>Condition <select id="condition"></select></label><label>Held-out trajectory <select id="fold"></select></label></div>
+    <section class="bench" aria-label="Explore a forecast">
+      <article class="trace-panel">
+        <div class="panel-head"><h2>PyMOL cartoon</h2><span id="frame"></span></div>
+        <p class="panel-caption" id="region"></p>
+        <div class="model-key" aria-label="Visible structures"><span class="scaffold-key" id="scaffold-key">Protein</span><span class="partner-key" id="partner-key" hidden></span></div>
+        <div class="molecular-stage" id="molecular-stage" data-mode="overlay">
+          <canvas id="structure" class="model-interactive" width="800" height="460" tabindex="0" aria-label="Molecular cartoon showing the observed and forecast coordinates. Drag or use arrow keys to rotate. Home resets the camera."></canvas>
+          <canvas id="ray-image" width="1" height="1" aria-hidden="true" hidden></canvas>
+          <div class="pose-labels"><span class="observed-label">Observed MD</span><span class="forecast-label" id="pose-label">Forecast mean</span></div>
+          <span class="atom-marker actual-marker" id="actual-marker" hidden></span><span class="atom-marker mean-marker" id="mean-marker" hidden></span>
+          <span class="mol-status" id="mol-status" role="status">Loading PyMOL geometry…</span>
+        </div>
+        <div class="model-controls">
+          <label>View <select id="view-mode"><option value="overlay" selected>Overlay</option><option value="split">Side by side</option><option value="observed">Observed only</option><option value="forecast">Forecast only</option></select></label>
+          <label>Compare with <select id="pose-choice"><option value="predicted">Forecast mean</option></select></label>
+          <button type="button" id="zoom-region" aria-pressed="false">Close-up</button><button type="button" id="reset-camera">Reset view</button>
+        </div>
+        <div class="ray-tools"><span id="ray-status" role="status"></span><label><span class="model-sr">PNG resolution</span><select id="ray-size" aria-label="PNG resolution"><option value="2048">2K · 2048 px</option><option value="3840" selected>4K · 3840 px</option></select></label><button type="button" id="ray-save" disabled>Save ray-traced PNG</button></div>
+        <button id="residue-error" class="residue-error" type="button" aria-pressed="false" title="Locate this residue in the observed and forecast cartoons"></button>
+        <div class="native-files" id="native-files" hidden><a href="aurora-frame-700-pymol.png">Native PyMOL reference image</a><a href="aurora-frame-700.pse" download>Download PyMOL session</a></div>
+        <div class="frame-actions"><span>Drag to rotate</span><a id="actual-link">Open trajectory frame</a><a id="pdb" download>MD coordinates</a></div>
+      </article>
+      <article class="chart-panel">
+        <div class="panel-head"><h2>Forecast by time</h2><span id="lag"></span></div>
+        <p class="panel-caption" id="chart-label"></p>
+        <svg id="chart" viewBox="0 0 540 244" role="group" tabindex="0" aria-label="Forecast chart. Use Left and Right arrows to select a future frame."></svg>
+        <div class="key" aria-label="Chart legend"><span class="line forecast-key">Forecast</span><span class="line actual-key">Observed MD</span><span class="band">80% interval</span></div>
+        <div class="stepper"><button id="previous" aria-label="Previous prediction">Previous</button><span id="index"></span><button id="next" aria-label="Next prediction">Next</button></div>
+      </article>
+    </section>
+    <div class="selection" role="status" aria-live="polite"><span id="selected-time"></span><span id="selected-errors"></span></div>
+    <section class="validation">
+      <div class="results-intro"><h2>Held-out results</h2><p id="summary-note"></p></div>
+      <dl class="metrics"><div><dt>Forecast error</dt><dd id="flow-score"></dd></div><div><dt>Persistence error</dt><dd id="base-score"></dd></div><div><dt>80% interval coverage</dt><dd id="coverage-score"></dd></div></dl>
+    </section>
+    <details id="method"><summary>Methods, trajectory scores and downloads</summary><div class="detail-body"><p id="method-note"></p><div class="table-wrap"><table><caption class="sr-only">Results for every held-out trajectory</caption><thead><tr><th scope="col">Held-out trajectory</th><th scope="col">Forecast (Å)</th><th scope="col">Persistence (Å)</th><th scope="col">Coverage</th></tr></thead><tbody id="scores"></tbody></table></div><p id="rollout"></p><p class="downloads"><a id="csv" download>Prediction measurements</a><a id="report">MD report</a><a id="source">Source trajectories</a><a href="https://creativecommons.org/licenses/by/4.0/">Data license · CC BY 4.0</a></p></div></details>
+  </div>
+</main>
+<script src="forecast-data.js"></script>
+<script src="residue-error.js"></script>
+<script src="pymol-ray.js?v=pymol-ray-6"></script>
+<script src="cartoon-view.js?v=pymol-ray-6"></script>
+<script src="forecast-view.js?v=pymol-ray-6"></script>
+</body></html>
