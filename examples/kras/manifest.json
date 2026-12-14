@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "title": "Wild-type KRAS · Tyr64",
+  "notes": "Five deposited runs per ligand, 941 samples per run. Tyr64 and ligand heavy atoms only. The 0.20–4.90 µs window uses a 5 ns grid. These are molecular simulation contact frequencies in GDP-bound wild-type KRAS.",
+  "source": "Tatu Pantsar and Kari Kopra · CC BY 4.0 · https://doi.org/10.5281/zenodo.10812233",
+  "cutoffs_A": [
+    3,
+    3.5,
+    4,
+    4.5,
+    5
+  ],
+  "runs": [
+    {
+      "ligand": "Adagrasib",
+      "replica": "1",
+      "topology": "Adagrasib-1.pdb",
+      "trajectory": "Adagrasib-1.npz",
+      "ligand_selection": "chainID L and resname M1X",
+      "residue_selection": "chainID A and resname TYR and resid 64",
+      "residue_label": "Tyr64",
+      "source": "https://doi.org/10.5281/zenodo.10812233"
+    },
+    {
+      "ligand": "Adagrasib",
+      "replica": "2",
+      "topology": "Adagrasib-2.pdb",
+      "trajectory": "Adagrasib-2.npz",
+      "ligand_selection": "chainID L and resname M1X",
+      "residue_selection": "chainID A and resname TYR and resid 64",
+      "residue_label": "Tyr64",
+      "source": "https://doi.org/10.5281/zenodo.10812233"
+    },
+    {
+      "ligand": "Adagrasib",
+      "replica": "3",
+      "topology": "Adagrasib-3.pdb",
+      "trajectory": "Adagrasib-3.npz",
+      "ligand_selection": "chainID L and resname M1X",
+      "residue_selection": "chainID A and resname TYR and resid 64",
+      "residue_label": "Tyr64",
+      "source": "https://doi.org/10.5281/zenodo.10812233"
+    },
+    {
+      "ligand": "Adagrasib",
+      "replica": "4",
+      "topology": "Adagrasib-4.pdb",
+      "trajectory": "Adagrasib-4.npz",
+      "ligand_selection": "chainID L and resname M1X",
+      "residue_selection": "chainID A and resname TYR and resid 64",
+      "residue_label": "Tyr64",
+      "source": "https://doi.org/10.5281/zenodo.10812233"
+    },
+    {
+      "ligand": "Adagrasib",
+      "replica": "5",
+      "topology": "Adagrasib-5.pdb",
+      "trajectory": "Adagrasib-5.npz",
+      "ligand_selection": "chainID L and resname M1X",
+      "residue_selection": "chainID A and resname TYR and resid 64",
+      "residue_label": "Tyr64",
+      "source": "https://doi.org/10.5281/zenodo.10812233"
+    },
+    {
+      "ligand": "Sotorasib",
+      "replica": "1",
+      "topology": "Sotorasib-1.pdb",
+      "trajectory": "Sotorasib-1.npz",
+      "ligand_selection": "chainID L and resname MOV",
+      "residue_selection": "chainID A and resname TYR and resid 64",
+      "residue_label": "Tyr64",
+      "source": "https://doi.org/10.5281/zenodo.10812233"
+    },
+    {
+      "ligand": "Sotorasib",
+      "replica": "2",
+      "topology": "Sotorasib-2.pdb",
+      "trajectory": "Sotorasib-2.npz",
+      "ligand_selection": "chainID L and resname MOV",
+      "residue_selection": "chainID A and resname TYR and resid 64",
+      "residue_label": "Tyr64",
+      "source": "https://doi.org/10.5281/zenodo.10812233"
+    },
+    {
+      "ligand": "Sotorasib",
+      "replica": "3",
+      "topology": "Sotorasib-3.pdb",
+      "trajectory": "Sotorasib-3.npz",
+      "ligand_selection": "chainID L and resname MOV",
+      "residue_selection": "chainID A and resname TYR and resid 64",
+      "residue_label": "Tyr64",
+      "source": "https://doi.org/10.5281/zenodo.10812233"
+    },
+    {
+      "ligand": "Sotorasib",
+      "replica": "4",
+      "topology": "Sotorasib-4.pdb",
+      "trajectory": "Sotorasib-4.npz",
+      "ligand_selection": "chainID L and resname MOV",
+      "residue_selection": "chainID A and resname TYR and resid 64",
+      "residue_label": "Tyr64",
+      "source": "https://doi.org/10.5281/zenodo.10812233"
+    },
+    {
+      "ligand": "Sotorasib",
+      "replica": "5",
+      "topology": "Sotorasib-5.pdb",
+      "trajectory": "Sotorasib-5.npz",
+      "ligand_selection": "chainID L and resname MOV",
+      "residue_selection": "chainID A and resname TYR and resid 64",
+      "residue_label": "Tyr64",
+      "source": "https://doi.org/10.5281/zenodo.10812233"
+    }
+  ]
+}

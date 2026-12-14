@@ -1,0 +1,13 @@
+drug,rep,frame,ns,distance,proteinAtom,ligandAtom,example,pdb
+Compound 1,1,6,6.00001220703125,2.8524587824421013,N,OAA,median,frames/run-01-frame-6.pdb
+Compound 1,1,11,11.0000224609375,2.7587102674878743,O,NQ03,closest,frames/run-01-frame-11.pdb
+Compound 1,1,12,12.0000244140625,3.214155751309661,O,NQ03,farthest,frames/run-01-frame-12.pdb
+Compound 1,2,8,8.00001611328125,2.8563548751595995,O,NQ03,median,frames/run-02-frame-8.pdb
+Compound 1,2,4,4.000008056640625,2.5977360077755733,O,NQ03,closest,frames/run-02-frame-4.pdb
+Compound 1,2,9,9.000017578125,3.206201974887077,N,OAA,farthest,frames/run-02-frame-9.pdb
+Compound 2,1,4,4.000008056640625,2.9267892270615468,N,OAP,median,frames/run-03-frame-4.pdb
+Compound 2,1,5,5.000009765625,2.7727688985032004,N,OAP,closest,frames/run-03-frame-5.pdb
+Compound 2,1,1,1.0000020141601562,3.3147071294408423,N,OAP,farthest,frames/run-03-frame-1.pdb
+Compound 2,2,4,4.000008056640625,2.821868280518332,N,OAP,median,frames/run-04-frame-4.pdb
+Compound 2,2,1,1.0000020141601562,2.7053979066929434,N,OAP,closest,frames/run-04-frame-1.pdb
+Compound 2,2,14,14.0000283203125,3.1269095494629764,N,OAP,farthest,frames/run-04-frame-14.pdb

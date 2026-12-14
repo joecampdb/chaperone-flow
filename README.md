@@ -8,6 +8,24 @@
 [![Live atlas](https://img.shields.io/badge/open-live_atlas-008570)](https://joecampdb.github.io/chaperone-flow/index.html#system=aurora-bound-clone25&frame=700)
 [![Render](https://img.shields.io/badge/ray_tracer-4K_PNG-b34e28)](https://joecampdb.github.io/chaperone-flow/aurora-frame-700-overlay-4k.png)
 
+## Bring your own ligand pair · v0.2.0
+
+**Which ligand spends more time near a residue, and does the answer hold across runs?** Give Flow two sets of trajectories, identify the ligand and matching residue in each topology, and get an offline report with the counts and structures behind the answer. All analysis runs on your CPU.
+
+| Try a report | What you can check |
+| --- | --- |
+| [Wild-type KRAS · Tyr64](https://joecampdb.github.io/chaperone-flow/ligand-pairs/kras/) | The general importer reproduces all 50 published hit counts and denominators across five cutoffs and ten runs. |
+| [p38α kinase · Met109](https://joecampdb.github.io/chaperone-flow/ligand-pairs/p38/) | Both compounds come within 4 Å of Met109 in all 16 sampled frames in each of four runs. The first 15 ns per run test transfer to another protein. |
+
+[Download the local tool with both example datasets](https://github.com/joecampdb/chaperone-flow/releases/download/v0.2.0/chaperone-flow-ligand-pairs-v0.2.0.zip) · [Set up your first comparison](docs/LIGAND_PAIRS.md) · [What other tools do and where the scientific gaps remain](docs/COMPARISON.md)
+
+```sh
+python -m pip install -r requirements-pair.txt
+python pair_contacts.py examples/p38/manifest.json --out p38-review
+```
+
+Open `p38-review/index.html`, pick a run, and inspect its median, closest or farthest frame. For your own data, copy the manifest and change the file paths and selections. [Open the ligand-pair workspace](https://joecampdb.github.io/chaperone-flow/ligand-pairs.html)
+
 ## Try it in 60 seconds
 
 1. **[Open Aurora A at frame 700](https://joecampdb.github.io/chaperone-flow/index.html#system=aurora-bound-clone25&frame=700).** Think of a simulation as a flipbook of a protein moving. Each dot opens one saved picture. The teal loop shows where it landed in the simulation. Orange shows where the model expected it to land.
@@ -73,6 +91,8 @@ Open [the local atlas](http://127.0.0.1:8000/index.html#system=aurora-bound-clon
 
 **v0.1.0 · Public research preview.** Curated systems, two ligand-comparison sampling densities, checked RMSDs, held-out forecasts, clickable frames, and local ray tracing. This project uses [RosettaCommons Chaperone](https://github.com/RosettaCommons/chaperone) for data handling and native RMSD checks. The forecast model, reports, and browser interface are developed here. Third-party data, structures and viewer software retain their respective terms. [Bundled viewer license](dist/vendor/3Dmol-LICENSE.txt)
 
-**v0.2.0 · Proposed milestone: bring a ligand pair.** Start with a local importer for topology plus trajectories. Validate units, time spacing, residue identity, and replica membership. Generate the same one-page contact report from user-selected residues. The acceptance test is to reproduce the published Tyr64 counts through the importer, then run a second target without editing source code. This is a roadmap, with no release date promised.
+**v0.2.0 · Bring your own ligand pair.** The importer ships with reusable inputs, two tested targets, minimum-image distance measurements, per-run counts, and an offline review package. See the [validation and input guide](docs/LIGAND_PAIRS.md).
+
+**Next candidate milestone.** Have an independent analyst repeat a real comparison using Flow and their usual workflow. Record disagreements, time to a verified report, and which input formats or chemical interaction definitions would have changed the answer.
 
 [Report a bad frame or request a dataset](https://github.com/joecampdb/chaperone-flow/issues)

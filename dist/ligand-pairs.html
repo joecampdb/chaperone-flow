@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare two ligands · Chaperone Flow</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#202b2b;background:#fbfaf5;font:1.1rem/1.55 system-ui,sans-serif}main{max-width:52rem;margin:auto;padding:1.6rem 1.25rem 4rem}header{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;flex-wrap:wrap;padding-bottom:.7rem;border-bottom:1px solid #a4b8ad}header a{font-weight:650}h1,h2{font-family:Georgia,serif;font-weight:normal}h1{font-size:clamp(2.9rem,6vw,4.5rem);line-height:1.02;letter-spacing:-.05em;margin:2.1rem 0 1rem}h2{font-size:1.7rem;margin:2.2rem 0 .65rem}p{margin:.5rem 0 1rem}.lead{font:1.35rem/1.5 Georgia,serif;max-width:45rem}a{color:#006454;text-underline-offset:.18em}a:focus-visible{outline:3px solid #ad481c;outline-offset:3px}article{padding:.8rem 0;border-top:1px solid #bfcac4}article h3{margin:.1rem 0 .4rem;font:600 1.12rem/1.35 system-ui,sans-serif}article p{font-size:1rem;margin:.25rem 0}.download{display:inline-block;padding:.6em .95em;background:#07584e;color:white;text-decoration:none;font-weight:600;margin:.25rem .7rem .25rem 0}code,pre{font: .94rem/1.55 ui-monospace,Consolas,monospace}pre{padding:.8em 1em;overflow:auto;background:#eef1eb;border-left:3px solid #598174}footer{border-top:1px solid #a4b8ad;margin-top:2.1rem;padding-top:1rem;font-size:.95rem}
+</style></head><body><main>
+<header><a href="index.html">Chaperone Flow</a><span>Ligand comparisons · v0.2.0</span></header>
+<h1>Compare two ligands</h1>
+<p class="lead">How often does each ligand come close to the same residue? Open a report to inspect every run, change the distance you count as a contact, and rotate the structures behind the measurements.</p>
+<h2>Explore the reference data</h2>
+<article><h3><a href="ligand-pairs/kras/index.html">Wild-type KRAS · Tyr64</a></h3><p>Adagrasib and sotorasib across ten runs. See how a 43-point mean difference at 4 Å can coexist with overlap between individual runs.</p></article>
+<article><h3><a href="ligand-pairs/p38/index.html">p38α kinase · Met109</a></h3><p>Compare two compounds in short excerpts from four deposited trajectories. The example exercises the same importer on another protein with standard XTC files.</p></article>
+<h2>Use your own trajectories</h2>
+<p>Download the local tool, select one residue and one ligand in each topology, then list the files in a JSON manifest. Your computer reads the trajectories and writes an offline report. You choose who gets the report folder.</p>
+<p><a class="download" href="https://github.com/joecampdb/chaperone-flow/releases/download/v0.2.0/chaperone-flow-ligand-pairs-v0.2.0.zip">Download the tool and examples</a> <a href="https://github.com/joecampdb/chaperone-flow/blob/v0.2.0/docs/LIGAND_PAIRS.md">Read the setup guide</a></p>
+<pre><code>python pair_contacts.py my-pair.json --out my-report</code></pre>
+<p>Open <code>my-report/index.html</code> to review the result. The CSVs include each sampled frame’s closest atoms, distance and time. Each exported structure shows just the selected heavy atoms.</p>
+<footer><a href="field-notes/tyr64.html">How one KRAS run changed the headline</a> · <a href="field-notes/Chaperone-Flow-Tyr64-research-note.pdf">Read the research note</a></footer>
+</main></body></html>

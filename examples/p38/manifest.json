@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "title": "p38α kinase · Met109",
+  "notes": "Two deposited replicas per ligand. Each excerpt contains the first 16 saved frames (0–15.00003 ns) of a much longer simulation. Protein and ligand heavy atoms were retained. This short-window transfer test measures geometric proximity and cannot establish steady-state occupancy, hydrogen bonding, affinity or residence time.",
+  "source": "Tatu Pantsar and Stefan Laufer · CC BY 4.0 · Zenodo 4572444 and 4561797",
+  "cutoffs_A": [
+    3,
+    3.5,
+    4,
+    4.5,
+    5
+  ],
+  "runs": [
+    {
+      "ligand": "Compound 1",
+      "replica": "1",
+      "topology": "Cmpd1_Rep1.pdb",
+      "trajectory": "Cmpd1_Rep1.xtc",
+      "ligand_selection": "chainID L and resname 3FF",
+      "residue_selection": "chainID A and resname MET and resid 109",
+      "residue_label": "Met109",
+      "source": "https://doi.org/10.5281/zenodo.4572444"
+    },
+    {
+      "ligand": "Compound 1",
+      "replica": "2",
+      "topology": "Cmpd1_Rep2.pdb",
+      "trajectory": "Cmpd1_Rep2.xtc",
+      "ligand_selection": "chainID L and resname 3FF",
+      "residue_selection": "chainID A and resname MET and resid 109",
+      "residue_label": "Met109",
+      "source": "https://doi.org/10.5281/zenodo.4572444"
+    },
+    {
+      "ligand": "Compound 2",
+      "replica": "1",
+      "topology": "Cmpd2_Rep1.pdb",
+      "trajectory": "Cmpd2_Rep1.xtc",
+      "ligand_selection": "chainID L and resname 78L",
+      "residue_selection": "chainID A and resname MET and resid 109",
+      "residue_label": "Met109",
+      "source": "https://doi.org/10.5281/zenodo.4561797"
+    },
+    {
+      "ligand": "Compound 2",
+      "replica": "2",
+      "topology": "Cmpd2_Rep2.pdb",
+      "trajectory": "Cmpd2_Rep2.xtc",
+      "ligand_selection": "chainID L and resname 78L",
+      "residue_selection": "chainID A and resname MET and resid 109",
+      "residue_label": "Met109",
+      "source": "https://doi.org/10.5281/zenodo.4561797"
+    }
+  ]
+}

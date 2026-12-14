@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}} · Chaperone Flow</title>
+  <style>
+    * { box-sizing:border-box }
+    :root { color-scheme:light; --ink:#202e32; --paper:#fbfaf5; --muted:#485856; --rule:#ccd2c8; --green:#006555; --amber:#a74720 }
+    body { margin:0; color:var(--ink); background:var(--paper); font:1rem/1.52 system-ui,sans-serif }
+    main { max-width:70rem; margin:auto; padding:1.25rem clamp(1rem,4vw,3rem) 3rem }
+    header,footer,.viewer-tools { display:flex; justify-content:space-between; gap:.65rem 1.5rem; align-items:baseline; flex-wrap:wrap }
+    header { border-bottom:1px solid var(--rule); padding:.25rem 0 .75rem; font-size:.88rem }
+    header strong { color:var(--green) } header nav a { margin-left:.8rem }
+    h1,h2 { font-family:Georgia,serif; font-weight:normal; line-height:1.12; letter-spacing:-.026em }
+    h1 { font-size:clamp(2.2rem,5.3vw,4rem); margin:2.2rem 0 .55rem; overflow-wrap:anywhere }
+    h2 { font-size:clamp(1.6rem,3vw,2.15rem); margin:0 0 .75rem }
+    .byline,small,.caption { color:var(--muted) } .byline { margin:0 }
+    section { margin:2.4rem 0 } a { color:var(--green); text-underline-offset:.18em }
+    button,select { font:inherit; color:inherit } button { cursor:pointer }
+    :focus-visible { outline:3px solid #af5028; outline-offset:2px }
+    .finding { max-width:47rem; color:#173a35; font:1.33rem/1.45 Georgia,serif; margin:1.5rem 0 }
+    .scope { max-width:55rem; border-left:2px solid var(--rule); padding-left:.8rem; font-size:.92rem; color:var(--muted) }
+    p { max-width:51rem } .caption { font-size:.9rem; margin:.55rem 0 .95rem }
+    .scroll { overflow:auto } table { border-collapse:collapse; width:100%; font-size:.95rem; font-variant-numeric:tabular-nums }
+    th,td { padding:.55rem .7rem; text-align:right; border-bottom:1px solid var(--rule) }
+    thead th { vertical-align:bottom; border-bottom:2px solid #86968e; font-size:.84rem; color:var(--muted) }
+    th:first-child { text-align:left } tbody th { font-weight:600 } td small,th small { display:block; white-space:nowrap; font-weight:400 }
+    td.frame-links { white-space:nowrap; font-size:.86rem }
+    #frame-picker { display:block; max-width:100%; margin-top:.25rem; padding:.38rem .5rem }
+    .viewer { position:relative; overflow:hidden; height:clamp(16rem,42vh,32rem); margin:1rem 0 .55rem; background:#fff; border:1px solid var(--rule) }
+    .viewer-tools button { background:transparent; padding:.34rem .65rem; border:1px solid #82988d; border-radius:.2rem }
+    .viewer-tools a { margin-left:.4rem } #measure { font-variant-numeric:tabular-nums }
+    .ligand-key,.residue-key { font-weight:650 } .ligand-key { color:var(--amber) } .residue-key { color:var(--green) }
+    #fallback { background:#f5e9d7; padding:.65rem .85rem } details { margin-top:1rem } summary { cursor:pointer; font-weight:650 }
+    code { white-space:pre-wrap; overflow-wrap:anywhere } details p { overflow-wrap:anywhere }
+    footer { margin-top:3rem; padding-top:1rem; border-top:1px solid var(--rule); font-size:.9rem }
+    footer a { margin-right:.7rem } footer p { margin:.3rem 0 }
+    @media(max-width:38rem) { th,td { padding:.42rem .46rem } header nav a { margin:0 .65rem 0 0 }
+      .scroll { border-right:1px solid var(--rule) } header { gap:.35rem } }
+    @media print { body { background:#fff; font-size:10pt } main { max-width:none; padding:0 }
+      header nav, .viewer-tools button, .viewer, #fallback, .frame-links, th.frames { display:none }
+      h1 { font-size:24pt; margin:10pt 0 } h2 { font-size:16pt } section { margin:14pt 0 }
+      th,td { padding:3pt } tr, h2 { break-inside:avoid } .scroll { overflow:visible } }
+  </style>
+</head>
+<body><main>
+  <header><strong>Chaperone Flow · Ligand pair report</strong><nav aria-label="Report sections"><a href="#replicas">Runs</a><a href="#inspector">Frame viewer</a><a href="#methods">Methods</a></nav></header>
+  <h1>{{title}}</h1>
+  <p class="byline">{{residue}} · {{count}} sampled frames · {{first_count}} of {{first_ligand}} and {{second_count}} of {{second_ligand}}</p>
+  <p class="finding">At {{preferred}} Å, mean contact occupancy was <b>{{a_percent}}%</b> for {{first_ligand}} and <b>{{b_percent}}%</b> for {{second_ligand}}, a difference of <b>{{gap}} percentage points</b>.</p>
+  {{scope_note}}
+  <section aria-labelledby="sensitivity">
+    <h2 id="sensitivity">Does the difference hold across cutoffs?</h2>
+    <div class="scroll" tabindex="0" aria-label="Cutoff sensitivity table"><table>
+      <thead><tr><th scope="col">Cutoff</th><th scope="col">{{first_ligand}}</th><th scope="col">{{second_ligand}}</th><th scope="col">Difference<br>(points)</th>{{omission_header}}</tr></thead>
+      <tbody>{{sensitivity}}</tbody></table></div>
+    <p class="caption">Each run contributes equally to its ligand mean. The difference subtracts {{second_ligand}} from {{first_ligand}} before rounding. {{caveat}}</p>
+  </section>
+  <section aria-labelledby="replicas">
+    <h2 id="replicas">Inspect the individual runs</h2>
+    <p class="caption">Each cell shows occupancy and its numerator and denominator. Open a saved example to inspect that run’s median, closest or farthest observed distance.</p>
+    <div class="scroll" tabindex="0" aria-label="Run counts and frame links"><table>
+      <thead><tr><th scope="col">Ligand and run</th>{{cutoff_headers}}<th class="frames" scope="col">Saved frames</th></tr></thead>
+      <tbody>{{run_rows}}</tbody></table></div>
+  </section>
+  <section id="inspector" aria-labelledby="frame-heading">
+    <h2 id="frame-heading">Frame viewer</h2>
+    <label for="frame-picker">Saved example</label><select id="frame-picker">{{frame_options}}</select>
+    <p id="measure" aria-live="polite">Open a saved example from the table above.</p>
+    <div class="viewer" id="scene" aria-label="Rotatable model of the selected residue and ligand"></div>
+    <p id="fallback" hidden></p>
+    <div class="viewer-tools"><span><span class="residue-key">Green · {{residue}}</span> &nbsp; <span class="ligand-key">Orange · ligand</span></span>
+      <span><button type="button" id="reset" disabled>Reset view</button> <a id="pdb" download hidden>Download this frame (PDB)</a></span></div>
+    <p class="caption">Drag to rotate and scroll to zoom. The dashed line joins a closest heavy-atom pair. The exported pocket contains the selected residue and ligand heavy atoms.</p>
+    <noscript><p>The numerical tables are available above. Enable JavaScript to rotate the pocket and choose representative frames.</p></noscript>
+  </section>
+  <section id="methods">
+    <h2>Measurement and scope</h2>
+    <p>A hit is a sampled frame whose shortest residue–ligand heavy-atom distance is at or below the stated cutoff. Percentages divide hits by the sampled frames in each run. Snapshots from one trajectory can be correlated. Contact occupancy alone cannot establish binding affinity, kinetics or a chemical interaction type.</p>
+    {{metadata}}
+    <details><summary>Atom selections and boundary conditions</summary>
+      <div class="scroll"><table><thead><tr><th>Ligand and run</th><th>Mapped residue</th><th>Residue selection</th><th>Ligand selection</th><th>Periodic</th></tr></thead><tbody>{{selections}}</tbody></table></div>
+    </details>
+  </section>
+  <footer><div><a href="occupancies.csv">Counts (CSV)</a><a href="distances.csv">Distances (CSV)</a><a href="frames.csv">Frame index (CSV)</a><a href="provenance.json">Provenance (JSON)</a></div><a href="vendor/3Dmol-LICENSE.txt">3Dmol.js license</a></footer>
+</main>
+<script type="application/json" id="frames">{{frames}}</script>
+<script type="application/json" id="structures">{{structures}}</script>
+<script src="vendor/3Dmol-min.js"></script>
+<script>
+  'use strict';
+  const frames = JSON.parse(document.getElementById('frames').textContent);
+  const structures = JSON.parse(document.getElementById('structures').textContent);
+  const measure = document.getElementById('measure');
+  const fallback = document.getElementById('fallback');
+  const reset = document.getElementById('reset');
+  const download = document.getElementById('pdb');
+  const picker = document.getElementById('frame-picker');
+  let viewer;
+  function fit() {
+    viewer.zoomTo();
+    viewer.zoom(.88);
+    viewer.render();
+  }
+  function showFrame(index, scroll) {
+    const frame = frames[index];
+    if (!frame) return;
+    if (scroll) document.getElementById('inspector').scrollIntoView({block:'start'});
+    const title = frame.drug + ' · run ' + frame.rep + ' · ' + frame.example;
+    const time = frame.ns == null || frame.ns === '' ? '' : ' at ' + Number(frame.ns).toLocaleString(undefined,{maximumFractionDigits:5}) + ' ns';
+    measure.textContent = title + ' · source frame ' + frame.frame + time + ' · ' + frame.proteinAtom + ' / ' + frame.ligandAtom + ' · ' + Number(frame.distance).toFixed(3) + ' Å';
+    download.href = frame.pdb;
+    download.hidden = false;
+    fallback.hidden = true;
+    reset.disabled = true;
+    document.body.dataset.frame = String(index+1);
+    picker.value = String(index+1);
+    document.body.dataset.viewerReady = 'false';
+    try {
+      if (!viewer) viewer = window.$3Dmol.createViewer('scene',{backgroundColor:'#ffffff'});
+      viewer.removeAllModels();
+      viewer.removeAllShapes();
+      viewer.addModel(structures[frame.pdb],'pdb');
+      const site = {chain:'A'};
+      const lig = {chain:'L'};
+      viewer.setStyle(site,{stick:{color:'#147967',radius:.22},sphere:{color:'#147967',scale:.21}});
+      viewer.setStyle(lig,{stick:{color:'#be5b2c',radius:.2},sphere:{color:'#be5b2c',scale:.20}});
+      let best = Infinity;
+      let pair;
+      const ligandAtoms = viewer.selectedAtoms(lig);
+      for (const a of viewer.selectedAtoms(site)) {
+        for (const b of ligandAtoms) {
+          const distance = Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
+          if (distance < best) { best = distance; pair = [a,b] }
+        }
+      }
+      if (!pair || Math.abs(best-Number(frame.distance)) > .004) {
+        throw new Error('Exported coordinates disagree with the recorded distance. Inspect the PDB and frame index.');
+      }
+      viewer.addLine({start:pair[0],end:pair[1],color:'#322546',dashed:true,dashLength:.14,gapLength:.09,linewidth:2});
+      fit();
+      reset.disabled = false;
+      document.body.dataset.viewerReady = 'true';
+    } catch (error) {
+      if (viewer) { viewer.removeAllModels(); viewer.removeAllShapes(); viewer.render() }
+      const difference = String(error.message || error);
+      fallback.textContent = difference.startsWith('Exported coordinates') ? difference : 'The 3D viewer could not start in this browser. Download the selected PDB to inspect its coordinates.';
+      fallback.hidden = false;
+    }
+  }
+  function selectFromHash(scroll) {
+    const match = /^#frame-(\d+)$/.exec(location.hash);
+    if (match && frames[Number(match[1])-1]) showFrame(Number(match[1])-1,scroll);
+    else if (document.body.dataset.frame == null) showFrame(0,false);
+  }
+  reset.addEventListener('click',fit);
+  picker.addEventListener('change',()=>{location.hash = 'frame-'+picker.value});
+  window.addEventListener('hashchange',()=>selectFromHash(true));
+  document.querySelectorAll('a[href^="#frame-"]').forEach(link=>link.addEventListener('click',()=>{
+    if (location.hash === link.hash) selectFromHash(true);
+  }));
+  selectFromHash(true);
+</script>
+</body></html>
