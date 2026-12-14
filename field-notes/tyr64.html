@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="One KRAS simulation changed the sentence we could defend about two drugs. Read the numbers and open the molecular frames behind them.">
+  <title>The KRAS run that changed the headline · Chaperone Flow</title>
+  <style>
+    * { box-sizing: border-box }
+    html { color-scheme: light }
+    body { margin: 0; background: #fbfaf5; color: #202b2b; font: 1.14rem/1.68 Georgia, serif }
+    main { max-width: 44rem; padding: 2.5rem 1.4rem 4rem; margin: auto }
+    header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .4rem 1rem; padding-bottom: .8rem; border-bottom: 1px solid #a5b1a9; font: .92rem/1.5 system-ui, sans-serif }
+    header a, footer a { font-weight: 650 }
+    h1 { margin: 2.4rem 0 1rem; max-width: 16ch; font-weight: normal; font-size: clamp(2.6rem, 7vw, 4.1rem); line-height: 1.03; letter-spacing: -.045em }
+    .dek { font-size: 1.32rem; line-height: 1.46; margin: 0 0 2rem; color: #405952 }
+    h2 { margin: 2rem 0 .5rem; font-size: 1.45rem; line-height: 1.22 }
+    p { margin: 1rem 0 }
+    a { color: #006454; text-decoration-thickness: 1px; text-underline-offset: .2em }
+    a:focus-visible { outline: 3px solid #bb591e; outline-offset: 3px }
+    figure { margin: 1.8rem 0; padding: .8rem 0 1rem; border-block: 1px solid #bdc9c3 }
+    table { width: 100%; border-collapse: collapse; font: clamp(.76rem,2.6vw,1rem)/1.4 system-ui, sans-serif; font-variant-numeric: tabular-nums }
+    th, td { text-align: right; padding: .35rem .15rem }
+    th:first-child { text-align: left }
+    caption, figcaption, footer { font: .9rem/1.5 system-ui, sans-serif; text-align: left }
+    caption { margin: 0 0 .5rem; font-weight: 650 }
+    figcaption { color: #465851; margin-top: .7rem }
+    footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #a5b1a9 }
+    @media print { main { max-width: 100%; padding: 0 } h1 { font-size: 32pt } a { color: inherit } }
+  </style>
+</head>
+<body><main>
+  <header><a href="https://joecampdb.github.io/chaperone-flow/">Chaperone Flow</a><span>Field notes · 13 December 2026</span></header>
+  <article>
+    <h1>The KRAS run that changed the headline</h1>
+    <p class="dek">We counted how often two drugs came close to the same spot on KRAS. The most informative number in the comparison was 13.4%.</p>
+    <p>Imagine walking into a project meeting with this slide. You have five simulations for each drug. In every adagrasib run, the drug spent more time near a particular amino acid than it did in any sotorasib run. Someone asks whether that contact could tell the two drugs apart. Looking at the first chart, you’d have good reason to think so.</p>
+    <p>That chart used just 20 snapshots from each simulation. Tatu Pantsar and Kari Kopra had already deposited the trajectories, so we could go back and count more often. We picked a frame every five nanoseconds and measured the shortest distance between the drug and Tyr64, a tyrosine in the switch-II region of GDP-bound, wild-type KRAS. In this count, two heavy atoms within four ångströms qualified as a contact. <a href="https://doi.org/10.5281/zenodo.10812233">Original trajectories</a>.</p>
+    <figure>
+      <table>
+        <caption>Share of the 941 sampled frames per run within 4 Å</caption>
+        <thead><tr><th scope="col">Ligand</th><th scope="col">Run 1</th><th scope="col">Run 2</th><th scope="col">Run 3</th><th scope="col">Run 4</th><th scope="col">Run 5</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Adagrasib</th><td><strong>13.4%</strong></td><td>89.1%</td><td>67.7%</td><td>53.8%</td><td>49.9%</td></tr>
+          <tr><th scope="row">Sotorasib</th><td>19.4%</td><td>0.0%</td><td>5.1%</td><td>34.2%</td><td>0.0%</td></tr>
+        </tbody>
+      </table>
+      <figcaption>Each column gives the run number within a ligand. The runs have no matched partner across ligands. <a href="https://joecampdb.github.io/chaperone-flow/kras-contact-report.html">Open the corresponding structures and counts</a>.</figcaption>
+    </figure>
+    <p>The average difference barely budged. It went from 44 percentage points to 43. But look at the first adagrasib run. With denser sampling its contact occupancy came in at <strong>13.4%</strong>. Two sotorasib runs came in higher. A colleague can still say that adagrasib spent more time near Tyr64 on average in these ten simulations. The chart no longer supports using Tyr64 occupancy to distinguish every run.</p>
+    <h2>What does 13.4% look like?</h2>
+    <p>It takes at least two pictures to see what a single one can hide. In the frame nearest this run’s median distance, the closest atoms sit 6.23 Å apart. In another saved frame from the very same run they come within 3.59 Å. Rotate each structure and look for the oxygen on the tyrosine ring. Both frames are real. The frequency comes from counting all 941. <a href="https://joecampdb.github.io/chaperone-flow/kras-pair/frame.html?sample=dense&amp;res=TYR64&amp;frame=Adagrasib-1-4084">Open the 6.23 Å frame</a> · <a href="https://joecampdb.github.io/chaperone-flow/kras-pair/frame.html?sample=dense&amp;res=TYR64&amp;frame=Adagrasib-1-420&amp;cut=4">Open the 3.59 Å frame</a>.</p>
+    <p>There’s another choice hiding inside that slide. Tighten the cutoff from four to three ångströms and the average gap shrinks to 2.1 percentage points. An ångström changes the scientific conversation. Anyone arguing for a particular chemical interaction now has to say which atoms and geometry would make it plausible.</p>
+    <p>I’d take the revised sentence into a project meeting. I’d also put “wild-type KRAS” on the slide. This comparison alone cannot tell us which drug binds more tightly or what it does to KRAS G12C. The original research team explored binding specificity with biochemical and computational evidence. <a href="https://doi.org/10.1021/acschembio.4c00315">Read their study</a>.</p>
+    <p>The next test for Chaperone Flow is whether someone else can bring two sets of trajectories and come away with a sentence they can defend. If you have a public example where another choice of run, cutoff or time window changed the answer, I’d like to see it. <a href="https://github.com/joecampdb/chaperone-flow/issues">Suggest a public comparison</a>.</p>
+  </article>
+  <footer><a href="Chaperone-Flow-Tyr64-research-note.pdf">Read the three-page research note (PDF)</a> · <a href="https://github.com/joecampdb/chaperone-flow/releases/tag/v0.1.0">Explore the software release</a></footer>
+</main></body></html>
