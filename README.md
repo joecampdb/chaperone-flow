@@ -44,6 +44,12 @@ The mean gap held at **43 percentage points**. The clean separation between the 
 
 **[Read the one-page report and click a measurement](https://joecampdb.github.io/chaperone-flow/kras-contact-report.html)** · [Download replica counts](dist/kras-pair/dense/occupancies.csv) · [Get all distances](dist/kras-pair/dense/distances.csv) · [Original trajectories](https://doi.org/10.5281/zenodo.10812233)
 
+### Read the story behind the result
+
+[**The KRAS run that changed the headline**](https://joecampdb.github.io/chaperone-flow/field-notes/tyr64.html) follows the one adagrasib run that changed what we could say about Tyr64. Open two frames from that run and inspect the atoms yourself.
+
+[**Sampling density and the Tyr64 contact in wild-type KRAS** (PDF)](https://joecampdb.github.io/chaperone-flow/field-notes/Chaperone-Flow-Tyr64-research-note.pdf) gives the measurements, five contact cutoffs, replica sensitivity, and the limits of the forecast benchmark. Each dot in Figure 1 opens a molecular structure.
+
 ## Pick a question
 
 | Question | Open the experiment |
